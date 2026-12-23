@@ -1,7 +1,5 @@
-self.addEventListener('install', (event) => {
-  event.waitUntil(self.skipWaiting());
-});
-
+// The app is retired: remove what it stored on the device, then leave.
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();

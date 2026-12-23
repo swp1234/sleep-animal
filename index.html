@@ -4,26 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,follow">
-  <meta http-equiv="refresh" content="1; url=https://dopabrain.com/animal-personality/">
+  <meta http-equiv="refresh" content="2; url=https://dopabrain.com/animal-personality/">
   <link rel="canonical" href="https://dopabrain.com/animal-personality/">
-  <title>Redirecting to Animal Personality</title>
-  <style>body{margin:0;background:#f5fbff;color:#183044;font:16px/1.6 system-ui,sans-serif}main{max-width:36rem;margin:12vh auto;padding:1.5rem}a{display:inline-flex;min-height:44px;align-items:center;color:#1769aa;font-weight:700}</style>
+  <title>Redirecting to Animal Personality Test</title>
+  <style>body{margin:0;background:#fbfaf5;color:#242039;font:16px/1.6 system-ui,sans-serif}main{max-width:36rem;margin:12vh auto;padding:1.5rem}a{display:inline-flex;min-height:44px;align-items:center;color:#6242ad;font-weight:700}</style>
 </head>
-<body data-ad-serving="suspended-invalid-traffic-2026-09-03" data-product-status="retired-2026-09-05">
+<body data-product-status="retired-2026-12-23">
   <main>
-    <h1>Continue with a transparent animal-themed quiz</h1>
-    <p>Sleep Animal has been retired. Its authored result did not measure a validated chronotype.</p>
-    <a href="https://dopabrain.com/animal-personality/">Open Animal Personality</a>
+    <h1>This page has moved</h1>
+    <a href="https://dopabrain.com/animal-personality/">Open Animal Personality Test</a>
   </main>
   <script>
     (() => {
-      const target = 'https://dopabrain.com/animal-personality/';
-      const redirect = () => location.replace(target);
-      if (!('serviceWorker' in navigator)) return redirect();
-      navigator.serviceWorker.register('./sw.js', { scope: './' })
-        .catch(() => null)
-        .finally(() => setTimeout(redirect, 50));
-      setTimeout(redirect, 1200);
+      const lang = new URLSearchParams(location.search).get('lang');
+      const known = /^(ko|en|zh|hi|ru|ja|es|pt|id|tr|de|fr)$/.test(lang || '');
+      const target = 'https://dopabrain.com/animal-personality/' + (known ? '?lang=' + lang : '');
+      const go = () => location.replace(target);
+      if (!('serviceWorker' in navigator)) return go();
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => null).finally(() => setTimeout(go, 50));
+      setTimeout(go, 1200);
     })();
   </script>
 </body>
